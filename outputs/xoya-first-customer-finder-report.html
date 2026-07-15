@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>First Customer Finder — XOYA (xoyavisa.io)</title>
+  <style>
+    :root{--bg:#090b0f;--panel:#12161d;--panel2:#191f28;--ink:#f5f2ea;--muted:#9ca6b5;--line:#2b3340;--acid:#d9ff63;--blue:#69b7ff;--orange:#ff8f5a;--cyan:#5ee8d0;--radius:18px;--shadow:0 24px 80px rgba(0,0,0,.38)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.3;background:repeating-linear-gradient(135deg,rgba(255,255,255,.018) 0 1px,transparent 1px 12px);mask-image:linear-gradient(#000,transparent 82%)}a{color:inherit}.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;z-index:9;background:var(--acid);color:#111;padding:10px}
+    .shell{width:min(1180px,calc(100% - 40px));margin:auto;position:relative}.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}.brand{font-weight:850;display:flex;align-items:center;gap:10px}.brand i{width:12px;height:12px;border-radius:50%;background:var(--acid);box-shadow:0 0 22px var(--acid)}.meta{display:flex;gap:8px;align-items:center}.chip,.stage{border:1px solid var(--line);border-radius:999px;padding:7px 10px;color:var(--muted);font:750 11px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em}button{background:var(--ink);color:#111;border:0;border-radius:999px;padding:9px 14px;font:800 13px inherit;cursor:pointer}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+    .hero{display:grid;grid-template-columns:1.45fr .55fr;gap:36px;align-items:end;padding:72px 0 42px}.eyebrow{color:var(--acid);font:750 11px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em}h1{font-size:clamp(48px,7vw,92px);line-height:.92;letter-spacing:-.065em;margin:13px 0 24px}.verdict{font-size:clamp(18px,2.1vw,25px);color:#dce1e9;max-width:820px;margin:0}.hero-card{background:var(--acid);color:#10120d;padding:26px;border-radius:var(--radius);box-shadow:var(--shadow);transform:rotate(1deg)}.hero-card span{font:800 11px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}.hero-card strong{display:block;font-size:64px;line-height:1;letter-spacing:-.08em;margin:15px 0 6px}.hero-card p{margin:0;font-weight:700;font-size:13px}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:28px}.stats>div{padding:18px;background:var(--panel)}.stats>div+div{border-left:1px solid var(--line)}.stats span,.prospect-grid span,.signal span,.evidence span,blockquote span{display:block;color:var(--muted);font:700 10px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}.stats strong{font-size:17px}
+    .best{display:grid;grid-template-columns:180px 1fr auto;gap:24px;align-items:center;padding:25px;background:var(--orange);color:#1b0f09;border-radius:var(--radius);box-shadow:var(--shadow);margin:0 0 72px}.best-label{font:800 11px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em}.best h2{font-size:clamp(28px,4vw,46px);letter-spacing:-.045em;line-height:1;margin:0 0 8px}.best p{margin:0}.best strong{font-size:44px}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:18px}.section-head h2{font-size:clamp(34px,5vw,62px);line-height:.98;letter-spacing:-.055em;margin:0}.section-head p{color:var(--muted);max-width:470px;margin:0}
+    .prospects{display:grid;gap:16px;margin-bottom:76px}.prospect{background:linear-gradient(135deg,var(--panel),#0f1319);border:1px solid var(--line);border-radius:var(--radius);padding:25px;box-shadow:0 12px 38px rgba(0,0,0,.18)}.prospect-head{display:grid;grid-template-columns:54px 1fr 92px;gap:17px;align-items:start}.rank{font:850 24px ui-monospace,monospace;color:var(--acid);padding-top:8px}.identity h3{font-size:29px;letter-spacing:-.04em;margin:6px 0 10px}.stage{display:inline-block}.stage.hot{color:var(--orange);border-color:rgba(255,143,90,.5)}.stage.warm{color:var(--cyan);border-color:rgba(94,232,208,.45)}.score{--score:0;width:88px;height:88px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(circle,var(--panel) 58%,transparent 60%),conic-gradient(var(--acid) calc(var(--score)*1%),var(--line) 0)}.score strong{font-size:26px;line-height:1}.score small{color:var(--muted)}
+    .signal{margin:21px 0 12px;padding:16px;background:var(--panel2);border-left:4px solid var(--acid)}.signal p{font-size:17px;margin:0}.prospect-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.prospect-grid>div,.evidence>div{border:1px solid var(--line);border-radius:12px;padding:15px;background:rgba(255,255,255,.018)}.prospect-grid p,.evidence p{margin:0}blockquote{margin:12px 0 0;padding:16px;border:1px dashed rgba(217,255,99,.55);border-radius:12px;color:#eaf6c6}details{margin-top:10px}summary{cursor:pointer;color:var(--acid);font-weight:800;padding:10px 0}.evidence{display:grid;grid-template-columns:1fr 1fr;gap:9px}.evidence a{display:inline-block;color:var(--blue);margin-top:8px;word-break:break-word}.metrics{display:grid;gap:8px;margin-top:14px}.metric{display:grid;grid-template-columns:145px 1fr 40px;gap:12px;align-items:center;font-size:13px}.track{height:8px;background:var(--line);border-radius:8px;overflow:hidden}.track i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--acid))}
+    .patterns{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:76px}.pattern{display:grid;grid-template-columns:42px 1fr auto;gap:15px;align-items:start;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.pattern-num{color:var(--acid);font:800 13px ui-monospace,monospace}.pattern h3{margin:0 0 5px}.pattern p{margin:0;color:var(--muted)}.pattern>strong{font-size:30px;color:var(--acid)}
+    .plan{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;background:var(--acid);color:#111;padding:29px;border-radius:var(--radius);margin-bottom:30px}.plan h2{font-size:38px;line-height:1;letter-spacing:-.045em;margin:10px 0}.plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.plan-grid>div{border:1px solid rgba(0,0,0,.24);border-radius:11px;padding:13px}.plan-grid span{display:block;font:750 10px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px}.plan-grid p{margin:0}.limits{border:1px solid var(--line);border-radius:var(--radius);padding:24px;color:var(--muted);margin-bottom:60px}.limits h2{color:var(--ink);margin-top:0}footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:12px}.reveal{animation:rise .4s ease both}@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+    @media(max-width:820px){.shell{width:min(100% - 24px,1180px)}.hero,.plan{grid-template-columns:1fr}.hero{padding-top:44px}.hero-card{transform:none}.stats{grid-template-columns:1fr 1fr}.stats>div+div{border-left:0;border-top:1px solid var(--line)}.best{grid-template-columns:1fr}.prospect-head{grid-template-columns:38px 1fr}.score{grid-column:1/-1}.prospect-grid,.evidence,.patterns,.plan-grid{grid-template-columns:1fr}.meta .chip{display:none}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}@media print{body{background:#fff;color:#111}body:before,.top button{display:none}.shell{width:100%}.prospect,.pattern,.limits{background:#fff;color:#111;break-inside:avoid}.prospect-grid span,.signal span,.evidence span,blockquote span{color:#444}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to report</a>
+  <div class="shell">
+    <header class="top"><div class="brand"><i></i> First Customer Finder</div><div class="meta"><span class="chip">Public signals only</span><button type="button" onclick="window.print()">Print / Save PDF</button></div></header>
+    <main id="main">
+      <section class="hero"><div><span class="eyebrow">Early-customer report · 2026-07-15</span><h1>First Customer Finder — XOYA (xoyavisa.io)</h1><p class="verdict">XOYA has reachable early-customer signals, but they concentrate in the B2B2C travel-agency/consultant channel — companies already marketing around rejection rates and financial proof — rather than in easily-reachable individual travelers. A material disqualifier: since January 1, 2026 the US has suspended new visa issuance to Nigerian applicants without an existing valid visa, so outreach should prioritize the UK, Canada, Schengen, and UAE corridors, plus Ghana, until that policy changes.</p></div><aside class="hero-card"><span>Qualified prospects</span><strong>5</strong><p>Potential customers based on public signals.</p></aside></section>
+      <section class="stats"><div><span>Product</span><strong><a href="https://www.xoyavisa.io/" target="_blank" rel="noreferrer">XOYA — AI visa infrastructure that validates travelers&#x27; documents against embassy rules before submission, giving a Red/Orange/Green approval-likelihood signal, across B2C (WhatsApp/app), B2B (travel agencies), B2B2C (embedded API), and B2G (government) channels.</a></strong></div><div><span>Target customer</span><strong>Primary: travel agencies and independent visa consultants in Nigeria and Ghana whose business is built around visa approval outcomes. Adjacent: individual emerging-market travelers publicly describing document-driven rejections for UK, Canada, Schengen, or UAE visas.</strong></div><div><span>High intent</span><strong>0</strong></div><div><span>Average fit score</span><strong>73/100</strong></div></section>
+      <section class="best"><div class="best-label">Highest-confidence prospect</div><div><h2>SwiftPass Immigration</h2><p>Actively publishing new corridor guides in 2026, indicating live client acquisition and content marketing investment around this exact pain point.</p></div><strong>82</strong></section>
+      <section><header class="section-head"><h2>People with a reason<br>to care now.</h2><p>Every primary prospect is tied to a public pain, demand, or timing signal. Open the evidence before considering outreach.</p></header><div class="prospects">
+    <article class="prospect reveal">
+      <header class="prospect-head">
+        <div class="rank">01</div>
+        <div class="identity">
+          <span class="eyebrow">Company</span>
+          <h3>SwiftPass Immigration</h3>
+          <span class="stage warm">Trigger present</span>
+        </div>
+        <div class="score" style="--score:82" aria-label="Fit score 82 out of 100"><strong>82</strong><small>/100</small></div>
+      </header>
+      <div class="signal"><span>Public signal</span><p>Publishes active 2026 guides explicitly aimed at Nigerians &quot;tired of being scammed&quot; on Canada/Schengen visas, and separately claims a 94% first-submission approval rate — the same headline number XOYA advertises for its own automated pre-validation.</p></div>
+      <div class="prospect-grid">
+        <div><span>Why it fits</span><p>They are solving XOYA&#x27;s exact problem manually today (document/financial-proof review to raise approval odds); an embedded pre-validation API is a natural efficiency and credibility upgrade for their process.</p></div>
+        <div><span>Why now</span><p>Actively publishing new corridor guides in 2026, indicating live client acquisition and content marketing investment around this exact pain point.</p></div>
+        <div><span>Suggested channel</span><p>Company contact form / partnership inquiry via their website</p></div>
+        <div><span>Caution</span><p>Their claimed 94% approval rate is self-reported and unverified; confirm methodology before citing it back to them, and clarify whether this would be a partnership or a competitive conversation.</p></div>
+      </div>
+      <blockquote><span>Suggested opener</span>Saw your 2026 guide helping Nigerians avoid scam agents on Canada/Schengen visas — you&#x27;re already solving the same document and financial-proof issues XOYA&#x27;s Red/Orange/Green pre-submission check automates. Open to comparing notes on where automated validation could cut manual review time for your team?</blockquote>
+      <details>
+        <summary>Evidence and score breakdown</summary>
+        <div class="evidence"><div><span>Evidence</span><p>Company blog content markets directly against the document, financial-proof, and trust problems in the Nigeria-to-Canada/Schengen corridor, and states 1,000+ applications filed since 2023 with a 94% approval claim.</p></div><div><span>Source</span><p>Company blog · 2026 (exact date unavailable)</p><a href="https://www.swiftpassimmigration.com/blog/nigeria-canada-schengen-visa-guide-2026" target="_blank" rel="noreferrer">Canada &amp; Schengen Visa from Nigeria: The Real Guide for Nigerians Tired of Being Scammed ↗</a></div></div>
+        <div class="metrics"><div class="metric"><span>Pain strength</span><div class="track"><i style="width:80%"></i></div><b>4/5</b></div><div class="metric"><span>Product fit</span><div class="track"><i style="width:100%"></i></div><b>5/5</b></div><div class="metric"><span>Timing</span><div class="track"><i style="width:80%"></i></div><b>4/5</b></div><div class="metric"><span>Reachability</span><div class="track"><i style="width:80%"></i></div><b>4/5</b></div><div class="metric"><span>Evidence quality</span><div class="track"><i style="width:60%"></i></div><b>3/5</b></div></div>
+      </details>
+    </article>
+    <article class="prospect reveal">
+      <header class="prospect-head">
+        <div class="rank">02</div>
+        <div class="identity">
+          <span class="eyebrow">Individual</span>
+          <h3>Eric Gugua (@eric_gugua)</h3>
+          <span class="stage warm">Problem aware</span>
+        </div>
+        <div class="score" style="--score:81" aria-label="Fit score 81 out of 100"><strong>81</strong><small>/100</small></div>
+      </header>
+      <div class="signal"><span>Public signal</span><p>Publicly complained that &quot;the sheer amount of documents Nigerians have to submit in order to apply for visas is just wild! Only to get denied,&quot; directly describing the pre-submission uncertainty XOYA is built to remove.</p></div>
+      <div class="prospect-grid">
+        <div><span>Why it fits</span><p>The complaint matches XOYA&#x27;s core value proposition almost word for word: heavy documentation with no pre-submission signal of approval likelihood.</p></div>
+        <div><span>Why now</span><p>Recent, active public post expressing the pain in the present tense; a natural moment for a low-friction public reply.</p></div>
+        <div><span>Suggested channel</span><p>Public reply on X</p></div>
+        <div><span>Caution</span><p>Tone in the original post is sardonic/venting rather than a direct request for a tool — keep the reply light and low-pressure, and don&#x27;t assume he is actively travel-planning right now.</p></div>
+      </div>
+      <blockquote><span>Suggested opener</span>Saw your post about submitting piles of documents only to still get denied — that&#x27;s the exact gap XOYA&#x27;s free pre-submission check is built to catch (Red/Orange/Green against embassy rules, before you pay any fee). Open to trying it on your next application?</blockquote>
+      <details>
+        <summary>Evidence and score breakdown</summary>
+        <div class="evidence"><div><span>Evidence</span><p>Direct first-person quote on a public X post, verifiable at the source URL.</p></div><div><span>Source</span><p>Public social post · date unavailable</p><a href="https://x.com/eric_gugua/status/1927690623563276396" target="_blank" rel="noreferrer">X post on Nigerian visa documentation and denials ↗</a></div></div>
+        <div class="metrics"><div class="metric"><span>Pain strength</span><div class="track"><i style="width:80%"></i></div><b>4/5</b></div><div class="metric"><span>Product fit</span><div class="track"><i style="width:100%"></i></div><b>5/5</b></div><div class="metric"><span>Timing</span><div class="track"><i style="width:60%"></i></div><b>3/5</b></div><div class="metric"><span>Reachability</span><div class="track"><i style="width:80%"></i></div><b>4/5</b></div><div class="metric"><span>Evidence quality</span><div class="track"><i style="width:80%"></i></div><b>4/5</b></div></div>
+      </details>
+    </article>
+    <article class="prospect reveal">
+      <header class="prospect-head">
+        <div class="rank">03</div>
+        <div class="identity">
+          <span class="eyebrow">Company</span>
+          <h3>Destinali</h3>
+          <span class="stage warm">Trigger present</span>
+        </div>
+        <div class="score" style="--score:73" aria-label="Fit score 73 out of 100"><strong>73</strong><small>/100</small></div>
+      </header>
+      <div class="signal"><span>Public signal</span><p>Multiple Trustpilot reviewers report paying Destinali for visa processing, receiving rejections or no visa at all, and then being denied promised refunds — a live reputational and financial-loss problem tied directly to unvalidated submissions.</p></div>
+      <div class="prospect-grid">
+        <div><span>Why it fits</span><p>Pre-submission validation would reduce the failed-application rate driving these complaints, directly addressing the root cause customers are citing.</p></div>
+        <div><span>Why now</span><p>Complaints are recent and recurring, suggesting an ongoing, unresolved process gap rather than a one-off incident.</p></div>
+        <div><span>Suggested channel</span><p>Company contact form / partnership inquiry</p></div>
+        <div><span>Caution</span><p>Public reviews allege withheld refunds, which is a legitimacy and reputational red flag — vet the company independently before proposing any partnership or public association.</p></div>
+      </div>
+      <blockquote><span>Suggested opener</span>Noticed a pattern in recent reviews about clients losing money on rejected visa applications — XOYA&#x27;s pre-submission Red/Orange/Green check flags exactly the document and financial-proof gaps that cause those rejections, before a client pays a fee. Would a short pilot on upcoming applications be worth exploring?</blockquote>
+      <details>
+        <summary>Evidence and score breakdown</summary>
+        <div class="evidence"><div><span>Evidence</span><p>Trustpilot reviews describe specific dollar amounts paid ($160–$170 processing/biometrics) and unresolved refund promises after failed Nigerian visa applications.</p></div><div><span>Source</span><p>Public review platform · date unavailable</p><a href="https://www.trustpilot.com/review/destinali.com" target="_blank" rel="noreferrer">Destinali Reviews ↗</a></div></div>
+        <div class="metrics"><div class="metric"><span>Pain strength</span><div class="track"><i style="width:100%"></i></div><b>5/5</b></div><div class="metric"><span>Product fit</span><div class="track"><i style="width:60%"></i></div><b>3/5</b></div><div class="metric"><span>Timing</span><div class="track"><i style="width:60%"></i></div><b>3/5</b></div><div class="metric"><span>Reachability</span><div class="track"><i style="width:60%"></i></div><b>3/5</b></div><div class="metric"><span>Evidence quality</span><div class="track"><i style="width:80%"></i></div><b>4/5</b></div></div>
+      </details>
+    </article>
+    <article class="prospect reveal">
+      <header class="prospect-head">
+        <div class="rank">04</div>
+        <div class="identity">
+          <span class="eyebrow">Company</span>
+          <h3>Achilinks Travel Consult</h3>
+          <span class="stage cool">Potential fit</span>
+        </div>
+        <div class="score" style="--score:64" aria-label="Fit score 64 out of 100"><strong>64</strong><small>/100</small></div>
+      </header>
+      <div class="signal"><span>Public signal</span><p>Testimonials on their own site describe clients who succeeded only after an initial visa refusal and reapplication, implying their standard process does not catch avoidable issues before first submission.</p></div>
+      <div class="prospect-grid">
+        <div><span>Why it fits</span><p>As an established Ghana-based visa and study-abroad consultancy handling UK, Canada, US, and other applications, embedding a pre-submission check would let them market a higher first-time approval rate.</p></div>
+        <div><span>Why now</span><p>No fresh, dated trigger found beyond ongoing business operations — treat timing as background fit rather than a current event.</p></div>
+        <div><span>Suggested channel</span><p>Company website contact form</p></div>
+        <div><span>Caution</span><p>No confirmed recent activity or explicit rejection-rate pain statement from the company itself; this is closer to an inferred fit than a directly evidenced one.</p></div>
+      </div>
+      <blockquote><span>Suggested opener</span>Saw testimonials from clients who succeeded on a second attempt after an initial refusal — XOYA&#x27;s free pre-submission document check is built to catch those issues on the first try. Would a quick pilot on a few upcoming applications be useful for your team?</blockquote>
+      <details>
+        <summary>Evidence and score breakdown</summary>
+        <div class="evidence"><div><span>Evidence</span><p>Company testimonials page cites a client who was denied before eventually obtaining a Canada study visa after further assistance.</p></div><div><span>Source</span><p>Company website · date unavailable</p><a href="https://achilinks.com/testimonials-travel-consult-in-ghana/" target="_blank" rel="noreferrer">Travel consultancy testimonials in Ghana ↗</a></div></div>
+        <div class="metrics"><div class="metric"><span>Pain strength</span><div class="track"><i style="width:60%"></i></div><b>3/5</b></div><div class="metric"><span>Product fit</span><div class="track"><i style="width:80%"></i></div><b>4/5</b></div><div class="metric"><span>Timing</span><div class="track"><i style="width:40%"></i></div><b>2/5</b></div><div class="metric"><span>Reachability</span><div class="track"><i style="width:80%"></i></div><b>4/5</b></div><div class="metric"><span>Evidence quality</span><div class="track"><i style="width:60%"></i></div><b>3/5</b></div></div>
+      </details>
+    </article>
+    <article class="prospect reveal">
+      <header class="prospect-head">
+        <div class="rank">05</div>
+        <div class="identity">
+          <span class="eyebrow">Company</span>
+          <h3>Clinton Consultancy</h3>
+          <span class="stage cool">Potential fit</span>
+        </div>
+        <div class="score" style="--score:63" aria-label="Fit score 63 out of 100"><strong>63</strong><small>/100</small></div>
+      </header>
+      <div class="signal"><span>Public signal</span><p>Offers dedicated visa-rejection appeal and legal assistance in Ghana, meaning their entire client base has already experienced the exact rejection outcomes XOYA aims to prevent.</p></div>
+      <div class="prospect-grid">
+        <div><span>Why it fits</span><p>A referral or embedded-check relationship could let them offer pre-submission validation to clients preparing to reapply, reducing repeat rejections and strengthening their appeal-to-approval track record.</p></div>
+        <div><span>Why now</span><p>Article was published within the last two years and the appeals business model is inherently ongoing, but there is no fresh dated trigger.</p></div>
+        <div><span>Suggested channel</span><p>Law office contact page</p></div>
+        <div><span>Caution</span><p>Their business model benefits from rejections occurring, so frame this as reducing repeat failures for clients who are reapplying, not as replacing their appeals service.</p></div>
+      </div>
+      <blockquote><span>Suggested opener</span>Saw your work helping clients appeal Ghana visa rejections — most of those cases trace back to document or financial-proof gaps that a pre-submission check could catch before a client reapplies. Would a referral or embedded pre-check for your intake clients be useful?</blockquote>
+      <details>
+        <summary>Evidence and score breakdown</summary>
+        <div class="evidence"><div><span>Evidence</span><p>Published article on visa rejection appeals and legal assistance for rejected applicants in Ghana.</p></div><div><span>Source</span><p>Company website / legal blog · 2025-03-16</p><a href="https://clintonconsultancy.com/2025/03/16/visa-rejection-appeal-ghana/" target="_blank" rel="noreferrer">Visa Rejection Appeal &amp; Legal Assistance in Ghana ↗</a></div></div>
+        <div class="metrics"><div class="metric"><span>Pain strength</span><div class="track"><i style="width:60%"></i></div><b>3/5</b></div><div class="metric"><span>Product fit</span><div class="track"><i style="width:60%"></i></div><b>3/5</b></div><div class="metric"><span>Timing</span><div class="track"><i style="width:60%"></i></div><b>3/5</b></div><div class="metric"><span>Reachability</span><div class="track"><i style="width:80%"></i></div><b>4/5</b></div><div class="metric"><span>Evidence quality</span><div class="track"><i style="width:60%"></i></div><b>3/5</b></div></div>
+      </details>
+    </article></div></section>
+      <section><header class="section-head"><h2>Signals that repeat.</h2><p>Patterns across prospects reveal the strongest positioning, workflow, and outreach angles.</p></header><div class="patterns">
+    <article class="pattern reveal"><span class="pattern-num">01</span><div><h3>Document and financial-proof gaps drive both rejections and lost agency revenue</h3><p>SwiftPass, Destinali, Achilinks, and Clinton Consultancy all trace their client pain (or their own business model) back to the same root causes: incomplete documents, weak financial proof, and mismatched paperwork — exactly what XOYA&#x27;s pre-submission check targets.</p></div><strong>4×</strong></article>
+    <article class="pattern reveal"><span class="pattern-num">02</span><div><h3>Individual travelers vent publicly about wasted fees with no way to check odds beforehand</h3><p>Eric Gugua&#x27;s public post, Trustpilot reviewers on Destinali and Dubai Visa Services, and quoted student Kike in Businessday NG&#x27;s coverage of US visa denials all describe paying fees with no pre-submission signal of approval likelihood.</p></div><strong>3×</strong></article>
+    <article class="pattern reveal"><span class="pattern-num">03</span><div><h3>US corridor temporarily closed for new Nigerian applicants</h3><p>Since January 1, 2026 the US has suspended new visa issuance to Nigerian nationals without an existing valid visa, removing near-term B2C opportunity in that specific corridor and shifting the highest-value outreach toward UK, Canada, Schengen, UAE, and Ghana-based prospects.</p></div><strong>1×</strong></article></div></section>
+      <section class="plan"><div><span class="eyebrow" style="color:#111">Seven-day manual plan</span><h2>Lead with the B2B2C travel-agency and visa-consultant channel that is already marketing around rejection pain, and use individual public complaints only for a single low-friction, no-cost validation offer.</h2></div><div class="plan-grid"><div><span>First step</span><p>Reply publicly and respectfully to Eric Gugua&#x27;s post offering a free pre-submission check, and send short partnership notes to SwiftPass Immigration and Achilinks Travel Consult referencing their own published content.</p></div><div><span>Follow-up</span><p>If any agency responds, offer a no-cost pilot: run 5–10 of their clients&#x27; upcoming applications through XOYA&#x27;s Red/Orange/Green check and compare outcomes to their historical approval rate.</p></div><div><span>Success signal</span><p>One travel-agency pilot conversation and one individual traveler using the free check within seven days.</p></div><div><span>Research scope</span><p>Public English-language web sources (news, Trustpilot reviews, company blogs, X/Twitter posts, job boards). No fixed lookback window; most signals from 2025–2026. Most target pages could not be directly fetched (403 responses) — evidence relies on search-engine snippets, flagged in Limits.</p></div></div></section>
+      <section class="limits"><h2>Use this shortlist responsibly</h2><ul><li>Most target pages returned 403 responses to direct fetch in this research pass; evidence relies on search-engine snippets and secondary summaries rather than fully verified original pages — open each source directly before outreach.</li><li>Since January 1, 2026 the US has suspended new visa issuance to Nigerian applicants without a valid visa; deprioritize US-corridor outreach to Nigeria-based prospects until that policy changes.</li><li>Destinali and Dubai Visa Services carry public allegations of withheld refunds — verify legitimacy independently before proposing any partnership or public association.</li><li>Several source dates could not be confirmed (Trustpilot reviews, the X post, company blog pages); treat timing scores as approximate and re-check freshness before outreach.</li><li>These are potential customers and partners inferred from public signals, not confirmed buyers, partners, or design partners — validate through direct conversation before any commercial commitment.</li></ul></section>
+    </main>
+    <footer><span>Generated by $first-customer-finder</span><span>Outreach is never sent automatically.</span></footer>
+  </div>
+</body>
+</html>
